@@ -1,0 +1,18 @@
+ Create a test repository
+mkdir jenkins-test-repo
+cd jenkins-test-repo
+git init
+echo "# Jenkins Test Repository" > README.md
+echo "version: 1.0.0" > version.txt
+git add .
+git commit -m "Initial commit"
+# Create a simple script
+cat > greet.sh << 'EOF'
+#!/bin/bash
+echo "Hello from the script!"
+echo "Current user: $(whoami)"
+echo "Running from: $(pwd)"
+EOF
+chmod +x greet.sh
+git add greet.sh
+git commit -m "Add greeting script"
